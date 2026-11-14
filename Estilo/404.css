@@ -34,7 +34,7 @@ body.error-page-body {
     gap: 0.6rem;
 }
 
-.content-wrap {
+main.content-wrap {
     position: relative;
     z-index: 10;
     text-align: center;
@@ -42,22 +42,33 @@ body.error-page-body {
     flex-direction: column;
     align-items: center;
     margin-top: -10vh;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+    overflow-x: visible;
+    overflow-y: visible;
 }
 
 .error-code {
     font-size: clamp(8rem, 22vw, 18rem);
     font-family: 'Outfit', sans-serif;
     font-weight: 800;
-    line-height: 0.8;
+    line-height: 1;
     margin: 0;
-    letter-spacing: -6px;
+    padding: 1.5rem 2.5rem;
+    letter-spacing: -4px;
     color: #ffffff;
-    text-shadow: 
-        0 0 10px var(--neon-color-1),
-        0 0 20px var(--neon-color-1),
-        0 0 40px var(--neon-color-2),
-        0 0 80px var(--neon-color-3);
     user-select: none;
+    overflow: visible;
+    display: inline-block;
+    /* Efecto neón usando text-shadow estático y filter drop-shadow GPU para evitar artefactos de clipping en Chromium */
+    text-shadow: 
+        0 0 12px var(--neon-color-1),
+        0 0 25px var(--neon-color-1);
+    filter: 
+        drop-shadow(0 0 25px var(--neon-color-2))
+        drop-shadow(0 0 65px var(--neon-color-3));
+    will-change: filter;
     animation: pulse-glow 4s ease-in-out infinite alternate;
 }
 
@@ -65,37 +76,36 @@ body.error-page-body {
     color: var(--color-text-main, #0f172a);
     text-shadow: 
         0 0 8px rgba(2, 132, 199, 0.4),
-        0 0 20px rgba(124, 58, 237, 0.25);
+        0 0 18px rgba(124, 58, 237, 0.25);
+    filter: 
+        drop-shadow(0 0 18px rgba(2, 132, 199, 0.3))
+        drop-shadow(0 0 45px rgba(124, 58, 237, 0.2));
     animation: pulse-glow-light 4s ease-in-out infinite alternate;
 }
 
 @keyframes pulse-glow {
     0% {
-        text-shadow: 
-            0 0 8px var(--neon-color-1),
-            0 0 15px var(--neon-color-1),
-            0 0 30px var(--neon-color-2),
-            0 0 60px var(--neon-color-3);
+        filter: 
+            drop-shadow(0 0 18px var(--neon-color-2))
+            drop-shadow(0 0 45px var(--neon-color-3));
     }
     100% {
-        text-shadow: 
-            0 0 15px var(--neon-color-1),
-            0 0 30px var(--neon-color-1),
-            0 0 55px var(--neon-color-2),
-            0 0 100px var(--neon-color-3);
+        filter: 
+            drop-shadow(0 0 35px var(--neon-color-2))
+            drop-shadow(0 0 85px var(--neon-color-3));
     }
 }
 
 @keyframes pulse-glow-light {
     0% {
-        text-shadow: 
-            0 0 6px rgba(2, 132, 199, 0.3),
-            0 0 15px rgba(124, 58, 237, 0.15);
+        filter: 
+            drop-shadow(0 0 12px rgba(2, 132, 199, 0.25))
+            drop-shadow(0 0 30px rgba(124, 58, 237, 0.15));
     }
     100% {
-        text-shadow: 
-            0 0 12px rgba(2, 132, 199, 0.5),
-            0 0 25px rgba(124, 58, 237, 0.3);
+        filter: 
+            drop-shadow(0 0 25px rgba(2, 132, 199, 0.4))
+            drop-shadow(0 0 60px rgba(124, 58, 237, 0.3));
     }
 }
 
@@ -104,7 +114,7 @@ body.error-page-body {
     align-items: center;
     gap: 8px;
     padding: 10px 24px;
-    margin-top: 3rem;
+    margin-top: 2rem;
     border-radius: 30px;
     background: transparent;
     color: var(--color-text-main, #f0f4f8);
