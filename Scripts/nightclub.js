@@ -166,7 +166,8 @@
                 '?autoplay=1' +
                 '&loop=1' +
                 '&playlist=Lrle0x_DHBM' +
-                '&playsinline=1';
+                '&playsinline=1' +
+                '&enablejsapi=1';
 
             iframe.allow = 'autoplay; encrypted-media';
             iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -188,18 +189,45 @@
                 if (audioStarted) return;
 
                 prompt.textContent = isEnglish
-                    ? 'If you cannot hear the music, use the button below.'
-                    : 'Si no escuchas la música, pulsa el botón de abajo.';
+                    ? 'Tap anywhere or press the button to start the music.'
+                    : 'Toca en cualquier lugar o pulsa el botón para activar la música.';
 
                 soundButton.disabled = false;
-                soundButton.hidden = true;
+                soundButton.hidden = false;
                 soundButton.textContent = isEnglish
-                    ? '▶ Open music player'
-                    : '▶ Abrir reproductor de música';
+                    ? '▶ Enable music'
+                    : '▶ Activar música';
 
                 playerRequested = false;
             }, 2500);
         }
+
+        function sendPlayerCommand(func) {
+            var player = document.getElementById('nc-audio-player');
+            if (!player || !player.contentWindow) return;
+            player.contentWindow.postMessage(
+                JSON.stringify({ event: 'command', func: func, args: [] }),
+                '*'
+            );
+        }
+
+        function unlockAudioOnGesture() {
+            if (audioStarted) return;
+            audioStarted = true;
+            sendPlayerCommand('unMute');
+            sendPlayerCommand('playVideo');
+            soundButton.hidden = true;
+            prompt.textContent = isEnglish
+                ? '🔊 Music playing…'
+                : '🔊 Música sonando…';
+            document.removeEventListener('click', unlockAudioOnGesture);
+            document.removeEventListener('touchstart', unlockAudioOnGesture);
+            document.removeEventListener('keydown', unlockAudioOnGesture);
+        }
+
+        document.addEventListener('click', unlockAudioOnGesture);
+        document.addEventListener('touchstart', unlockAudioOnGesture, { passive: true });
+        document.addEventListener('keydown', unlockAudioOnGesture);
 
         /* Lógica para mostrar/ocultar y centrar el vídeo */
         toggleVideoBtn.addEventListener('click', function (event) {
