@@ -189,14 +189,11 @@
                 if (audioStarted) return;
 
                 prompt.textContent = isEnglish
-                    ? 'Tap anywhere or press the button to start the music.'
-                    : 'Toca en cualquier lugar o pulsa el botón para activar la música.';
+                    ? 'Tap anywhere to start the music.'
+                    : 'Toca en cualquier lugar para activar la música.';
 
                 soundButton.disabled = false;
-                soundButton.hidden = false;
-                soundButton.textContent = isEnglish
-                    ? '▶ Enable music'
-                    : '▶ Activar música';
+                soundButton.hidden = true;
 
                 playerRequested = false;
             }, 2500);
